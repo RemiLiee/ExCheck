@@ -1,0 +1,28 @@
+{
+  "equipment": "electric_motor",
+  "medium": "gas",
+  "zone": "1",
+  "protection": "Ex e",
+  "allowed": true,
+  "requirements": {
+    "temperature_class": ["T1", "T2", "T3"],
+    "gas_group": ["IIA", "IIB"],
+    "certified_cable_entries": true,
+    "no_sparking_parts": true
+  },
+  "standards": [
+    {
+      "standard": "IEC 60079-14",
+      "clause": "5.3",
+      "edition": "2013 + A1:2020"
+    },
+    {
+      "standard": "IEC 60079-7",
+      "edition": "2015"
+    }
+  ],
+  "valid_from": "2024-01-01",
+  "valid_to": null,
+  "rule_version": "motor-zone1-exe-v1"
+}
+

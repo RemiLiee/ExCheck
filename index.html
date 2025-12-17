@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ExCheck – Motor Compliance</title>
+</head>
+<body>
+  <h1>ExCheck – Motor Assessment</h1>
+
+  <form id="form">
+    Zone: <input value="1" id="zone"><br>
+    Protection: <input value="Ex d" id="protection"><br>
+    Temperature class: <input value="T4" id="temp"><br>
+    Gas group: <input value="IIB" id="gas"><br><br>
+
+    <button type="submit">Evaluate</button>
+    <br>
+    <button type="button" onclick="downloadPdf()">Last ned PDF-rapport</button>
+  </form>
+
+  <div id="result" style="margin-top:20px;"></div>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const response = await fetch("http://127.0.0.1:8000/evaluate/motor", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          zone: document.getElementById("zone").value,
+          protection: document.getElementById("protection").value,
+          temperature_class: document.getElementById("temp").value,
+          gas_group: document.getElementById("gas").value
+        })
+      });
+
+      const data = await response.json();
+      const resultDiv = document.getElementById("result");
+
+      if (data.result === "OK") {
+        resultDiv.innerHTML = `
+          <div style="border:2px solid green;padding:15px;">
+            <h2 style="color:green;">✅ Compliant</h2>
+            <p><strong>Status:</strong> Equipment is compliant for selected hazardous area.</p>
+            <p><strong>Zone:</strong> ${document.getElementById("zone").value}</p>
+            <p><strong>Protection:</strong> ${document.getElementById("protection").value}</p>
+            <p><strong>Temperature class:</strong> ${document.getElementById("temp").value}</p>
+            <p><strong>Gas group:</strong> ${document.getElementById("gas").value}</p>
+            <p><strong>Standard:</strong> IEC 60079-14</p>
+            <p><strong>Rule set:</strong> ${data.rule_version}</p>
+          </div>
+        `;
+      } else {
+        resultDiv.innerHTML = `
+          <div style="border:2px solid red;padding:15px;">
+            <h2 style="color:red;">❌ Not compliant</h2>
+            <p>Equipment does NOT meet Ex requirements.</p>
+            <p><strong>Rule set:</strong> ${data.rule_version}</p>
+          </div>
+        `;
+      }
+    });
+
+    async function downloadPdf() {
+      const response = await fetch("http://127.0.0.1:8000/report/motor", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          zone: document.getElementById("zone").value,
+          protection: document.getElementById("protection").value,
+          temperature_class: document.getElementById("temp").value,
+          gas_group: document.getElementById("gas").value
+        })
+      });
+
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ExCheck_Motor_Assessment.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
+</body>
+</html>
+

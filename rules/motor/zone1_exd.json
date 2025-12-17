@@ -1,0 +1,26 @@
+{
+  "equipment": "electric_motor",
+  "medium": "gas",
+  "zone": "1",
+  "protection": "Ex d",
+  "allowed": true,
+  "requirements": {
+    "temperature_class": ["T1", "T2", "T3", "T4"],
+    "gas_group": ["IIA", "IIB", "IIC"],
+    "certified_cable_entries": true
+  },
+  "standards": [
+    {
+      "standard": "IEC 60079-14",
+      "clause": "5.3",
+      "edition": "2013 + A1:2020"
+    },
+    {
+      "standard": "ATEX",
+      "directive": "2014/34/EU"
+    }
+  ],
+  "valid_from": "2024-01-01",
+  "valid_to": null,
+  "rule_version": "motor-zone1-exd-v1"
+}
